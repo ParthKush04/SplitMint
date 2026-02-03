@@ -33,16 +33,16 @@ export default function GroupDetails() {
 
   // ================= FETCH DATA =================
   const fetchData = async () => {
-    const exp = await api.get(`/expenses/${id}`);
+    const exp = await api.get(`/api/expenses/${id}`);
     setExpenses(exp.data);
 
-    const bal = await api.get(`/expenses/balances/${id}`);
+    const bal = await api.get(`/api/expenses/balances/${id}`);
     setBalances(bal.data);
 
-    const setRes = await api.get(`/expenses/settlements/${id}`);
+    const setRes = await api.get(`/api/expenses/settlements/${id}`);
     setSettlements(setRes.data);
 
-    const grp = await api.get("/groups");
+    const grp = await api.get("/api/groups");
     const current = grp.data.find((g) => g._id === id);
     setParticipants(current?.participants || []);
   };
@@ -63,7 +63,7 @@ export default function GroupDetails() {
   const mintSense = async () => {
     if (!smartText) return;
 
-    const res = await api.post("/ai/parse-expense", {
+    const res = await api.post("/api/ai/parse-expense", {
       text: smartText,
       participants,
     });
@@ -75,7 +75,7 @@ export default function GroupDetails() {
       return;
     }
 
-    await api.post("/expenses", {
+    await api.post("/api/expenses", {
       description,
       amount,
       group: id,
@@ -94,7 +94,7 @@ export default function GroupDetails() {
   const addExpense = async () => {
     if (!description || !amount || !payer) return;
 
-    await api.post("/expenses", {
+    await api.post("/api/expenses", {
       description,
       amount: Number(amount),
       group: id,
@@ -117,13 +117,13 @@ export default function GroupDetails() {
   const addMember = async () => {
     if (!newMember) return;
 
-    await api.post(`/groups/${id}/participants`, { name: newMember });
+    await api.post(`/api/groups/${id}/participants`, { name: newMember });
     setNewMember("");
     fetchData();
   };
 
   const deleteMember = async (pid) => {
-    await api.delete(`/groups/${id}/participants/${pid}`);
+    await api.delete(`/api/groups/${id}/participants/${pid}`);
     fetchData();
   };
 

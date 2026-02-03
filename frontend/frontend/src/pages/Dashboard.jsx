@@ -16,7 +16,7 @@ export default function Dashboard() {
 };
 
   const fetchGroups = async () => {
-    const res = await api.get("/groups");
+    const res = await api.get("/api/groups");
     setGroups(res.data);
   };
    
@@ -36,7 +36,7 @@ export default function Dashboard() {
   const createGroup = async () => {
     if (!name) return;
 
-    await api.post("/groups", {
+    await api.post("/api/groups", {
       name,
       participants: [],
     });
@@ -47,7 +47,7 @@ export default function Dashboard() {
 
   // delete group
   const deleteGroup = async (id) => {
-    await api.delete(`/groups/${id}`);
+    await api.delete(`/api/groups/${id}`);
     fetchGroups();
   };
 
